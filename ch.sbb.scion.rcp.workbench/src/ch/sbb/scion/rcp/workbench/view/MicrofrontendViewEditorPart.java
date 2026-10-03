@@ -231,6 +231,7 @@ public class MicrofrontendViewEditorPart extends EditorPart implements IReusable
 
   @Override
   public void partVisible(final IWorkbenchPartReference partRef) {
+    // todo: we must also support 'focused'!
     if (partRef.getPart(false) == this) {
       messageClient.publish(computeViewActiveTopic(), Boolean.TRUE, new PublishOptions(true))
           .whenComplete(logOnException(MicrofrontendViewEditorPart.class));
