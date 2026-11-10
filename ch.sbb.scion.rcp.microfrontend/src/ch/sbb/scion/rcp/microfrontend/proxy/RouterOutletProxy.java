@@ -137,7 +137,7 @@ public class RouterOutletProxy {
         .replacePlaceholder("outletId", outletId).substitute();
 
     var observable = new RxJsObservable<Map<String, Object>>(microfrontendPlatformRcpHost.whenHostBrowser, observeIIFE,
-        new ParameterizedType(Map.class, new Type[] { String.class, Object.class })).printScriptToConsole();
+        new ParameterizedType(Map.class, new Type[] { String.class, Object.class }));
     return observable.subscribe(subscriber);
   }
 
@@ -169,6 +169,11 @@ public class RouterOutletProxy {
   public IDisposable onFocusWithin(final Consumer<Boolean> focusWithinListener) {
     outletToProxyFocusWithinListeners.add(focusWithinListener);
     return () -> outletToProxyFocusWithinListeners.remove(focusWithinListener);
+  }
+
+  public CompletableFuture<Void> focus() {
+    return new JavaScriptExecutor(whenOutlet, Resources.readString("js/router-outlet-proxy/focus.js"))
+        .replacePlaceholder("outletId", outletId).execute();
   }
 
   public String getOutletId() {

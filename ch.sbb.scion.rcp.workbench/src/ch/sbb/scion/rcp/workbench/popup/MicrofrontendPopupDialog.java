@@ -164,7 +164,7 @@ public class MicrofrontendPopupDialog extends Dialog implements IWorkbenchPopupW
   }
 
   private void dispose() {
-    // todo: should we attempt to close the popup on dispose?!
+    // todo (later): should we attempt to close the popup on dispose?!
     // Clear outlet:
     outletRouter.navigate((String) null, NavigationOptions.builder().outlet(getPopupId()).build())
         .whenComplete(logOnException(MicrofrontendPopupDialog.class));

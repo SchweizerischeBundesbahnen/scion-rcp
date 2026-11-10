@@ -82,7 +82,7 @@ public class ApplicationStartup {
                     .manifestUrl("https://microfrontend-platform-devtools-v3-0-0.scion.vercel.app/manifest.json")
                     .intentionCheckDisabled(Boolean.TRUE).scopeCheckDisabled(Boolean.TRUE).build(),
                 // fixme: remove (don't commit)
-                ApplicationConfig.builder().symbolicName("rtui-portal-frontend").manifestUrl("https://localhost:4200/assets/manifest.json")
+                ApplicationConfig.builder().symbolicName("rtui-portal-frontend").manifestUrl("https://localhost:4201/assets/manifest.json")
                     .build()))
         // todo: remove as soon as done with debugging (headless = false)
         .manifestLoadTimeout(Long.valueOf(2000L)).activatorLoadTimeout(Long.valueOf(5000L)).build(), false);

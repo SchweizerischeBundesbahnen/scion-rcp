@@ -209,6 +209,13 @@ public final class RouterOutlet extends Composite implements DisposeListener {
   }
 
   /**
+   * todo
+   */
+  public CompletableFuture<Void> focus() {
+    return routerOutletProxy.focus();
+  }
+
+  /**
    * Removes data registered under the given key from the context. Removal does not affect parent contexts, so it is possible that a
    * subsequent call to <code>org.eclipse.ui.internal.contexts.ContextService.observe()</code> with the same name will return a non-null
    * result, due to a value being stored in a parent context.

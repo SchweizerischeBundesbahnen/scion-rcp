@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 import javax.inject.Inject;
 
 import org.eclipse.core.runtime.IProgressMonitor;
+import org.eclipse.core.runtime.Platform;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.ui.IEditorInput;
@@ -66,6 +67,8 @@ public class MicrofrontendViewEditorPart extends EditorPart implements IReusable
   private final CompletableFuture<RouterOutlet> whenSciRouterOutlet = new CompletableFuture<>();
   private CompletableFuture<Map<String, Application>> whenApplications;
   private boolean dirty;
+  private boolean active = false;
+  private boolean focused = false;
 
   private final Set<ISubscription> subscriptions = new HashSet<>();
 
@@ -204,6 +207,18 @@ public class MicrofrontendViewEditorPart extends EditorPart implements IReusable
   public void createPartControl(final Composite parent) {
     sciRouterOutlet = new RouterOutlet(parent, SWT.NONE, getViewId());
     whenSciRouterOutlet.complete(sciRouterOutlet);
+    sciRouterOutlet.onFocusWithin(hasFocus -> {
+      Platform.getLog(getClass()).info("%s '%s'".formatted(Boolean.TRUE.equals(hasFocus) ? "Focused" : "Lost focus", getViewId()));
+      focused = hasFocus.booleanValue();
+      if (focused && !active) {
+        activate();
+      }
+    });
+  }
+
+  private void activate() {
+    var page = getSite().getPage();
+    page.activate(this);
   }
 
   @Override
@@ -231,7 +246,6 @@ public class MicrofrontendViewEditorPart extends EditorPart implements IReusable
 
   @Override
   public void partVisible(final IWorkbenchPartReference partRef) {
-    // todo: we must also support 'focused'!
     if (partRef.getPart(false) == this) {
       messageClient.publish(computeViewActiveTopic(), Boolean.TRUE, new PublishOptions(true))
           .whenComplete(logOnException(MicrofrontendViewEditorPart.class));
@@ -243,6 +257,25 @@ public class MicrofrontendViewEditorPart extends EditorPart implements IReusable
     if (partRef.getPart(false) == this) {
       messageClient.publish(computeViewActiveTopic(), Boolean.FALSE, new PublishOptions(true))
           .whenComplete(logOnException(MicrofrontendViewEditorPart.class));
+    }
+  }
+
+  @Override
+  public void partActivated(final IWorkbenchPartReference partRef) {
+    if (partRef.getPart(false) == this) {
+      Platform.getLog(getClass()).info("Activated '%s'".formatted(getViewId()));
+      active = true;
+      if (!focused) {
+        CompletableFutures.await(sciRouterOutlet.focus());
+      }
+    }
+  }
+
+  @Override
+  public void partDeactivated(final IWorkbenchPartReference partRef) {
+    if (partRef.getPart(false) == this) {
+      Platform.getLog(getClass()).info("Deactivated '%s'".formatted(getViewId()));
+      active = false;
     }
   }
 
