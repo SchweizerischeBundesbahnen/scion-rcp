@@ -230,6 +230,7 @@ public class Popup implements IWorkbenchPopup {
     private Double height;
 
     public WorkbenchPopupOrigin toSciWorkbenchPopupOrigin() {
+      // FIXME (added by Copilot during delombok work): 'right' is never mapped, so it is always null in the resulting origin.
       return WorkbenchPopupOrigin.builder().x(intValueOrNull(x)).y(intValueOrNull(y)).top(intValueOrNull(top))
           .bottom(intValueOrNull(bottom)).left(intValueOrNull(left)).width(intValueOrNull(width)).height(intValueOrNull(height)).build();
     }
