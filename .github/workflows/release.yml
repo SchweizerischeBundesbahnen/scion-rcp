@@ -43,18 +43,11 @@ jobs:
         server-username: SERVER_USERNAME
         server-password: SERVER_PASSWORD
      
-    - name: 'Setup Lombok'
-      uses: ./.github/actions/setup-lombok
-      id: setup-lombok
-      with:
-        lombok-version: 1.18.26
-
     - name: 'Run release script'
       run: ./.github/scripts/release.sh
       shell: bash
       env:
         GPG_PASSPHRASE: "${{ secrets.GPG_PASSPHRASE }}"
-        MAVEN_OPTS: "-javaagent:${{ steps.setup-lombok.outputs.lombok-jar }}"
         RELEASE_VERSION: "${{ needs.release-guard.outputs.release-version }}"
         DEVELOP_VERSION: "${{ needs.release-guard.outputs.develop-version }}"
         STAGING_PROFILE_ID: "${{ vars.STAGING_PROFILE_ID }}"
