@@ -2,16 +2,10 @@ package ch.sbb.scion.rcp.microfrontend.model;
 
 import java.util.Map;
 
-import lombok.NoArgsConstructor;
-import lombok.ToString;
-
 /**
  * @see <a href="https://scion-microfrontend-platform-api.vercel.app/interfaces/RequestOptions.html">RequestOptions</a>
  */
-@NoArgsConstructor
-@ToString(callSuper = true)
 public final class RequestOptions extends PublishOptions {
-
   public RequestOptions(final Map<String, ?> headers) {
     super(headers);
   }
@@ -20,4 +14,11 @@ public final class RequestOptions extends PublishOptions {
     super(headers, retain);
   }
 
+  public RequestOptions() {
+  }
+
+  @Override
+  public String toString() {
+    return "RequestOptions(super=" + super.toString() + ")";
+  }
 }

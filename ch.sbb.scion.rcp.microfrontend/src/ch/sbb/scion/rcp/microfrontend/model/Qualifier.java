@@ -4,14 +4,10 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import lombok.ToString;
-
 /**
  * @see <a href="https://scion-microfrontend-platform-api.vercel.app/interfaces/Qualifier.html">Qualifier</a>
  */
-@ToString
 public class Qualifier {
-
   private final Map<String, Object> entries = new HashMap<>();
 
   /**
@@ -36,4 +32,8 @@ public class Qualifier {
     return this;
   }
 
+  @Override
+  public String toString() {
+    return "Qualifier(entries=" + this.entries + ")";
+  }
 }

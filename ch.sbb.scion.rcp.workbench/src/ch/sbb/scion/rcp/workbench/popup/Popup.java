@@ -20,9 +20,6 @@ import ch.sbb.scion.rcp.workbench.IWorkbenchPopup;
 import ch.sbb.scion.rcp.workbench.WorkbenchPopupOrigin;
 import ch.sbb.scion.rcp.workbench.WorkbenchPopupSize;
 import ch.sbb.scion.rcp.workbench.internal.ContextInjectors;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
 
 public class Popup implements IWorkbenchPopup {
 
@@ -209,8 +206,6 @@ public class Popup implements IWorkbenchPopup {
 
   }
 
-  @NoArgsConstructor(access = AccessLevel.PRIVATE)
-  @AllArgsConstructor(access = AccessLevel.PRIVATE)
   private static final class DoublePrecisionPopupOrigin {
 
     private Double x;
@@ -228,6 +223,21 @@ public class Popup implements IWorkbenchPopup {
     private Double width;
 
     private Double height;
+
+    private DoublePrecisionPopupOrigin() {
+    }
+
+    private DoublePrecisionPopupOrigin(final Double x, final Double y, final Double top, final Double right, final Double bottom,
+        final Double left, final Double width, final Double height) {
+      this.x = x;
+      this.y = y;
+      this.top = top;
+      this.right = right;
+      this.bottom = bottom;
+      this.left = left;
+      this.width = width;
+      this.height = height;
+    }
 
     public WorkbenchPopupOrigin toSciWorkbenchPopupOrigin() {
       // FIXME (added by Copilot during delombok work): 'right' is never mapped, so it is always null in the resulting origin.

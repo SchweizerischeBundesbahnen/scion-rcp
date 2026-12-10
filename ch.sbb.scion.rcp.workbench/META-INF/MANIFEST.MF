@@ -11,8 +11,7 @@ Require-Bundle: org.eclipse.ui,
  org.eclipse.osgi.services,
  org.eclipse.e4.core.di,
  com.google.gson,
- org.eclipse.jface,
- wrapped.org.projectlombok.lombok;resolution:=optional
+ org.eclipse.jface
 Bundle-RequiredExecutionEnvironment: JavaSE-17
 Automatic-Module-Name: rcp-workbench
 Bundle-ActivationPolicy: lazy

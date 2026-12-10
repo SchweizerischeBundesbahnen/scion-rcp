@@ -4,8 +4,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import lombok.ToString;
-
 /**
  * Represents an arbitrary collection of properties. <br>
  * <br>
@@ -18,9 +16,7 @@ import lombok.ToString;
  * Do not use Map&lt;String, ?&gt; in these cases as a Java Map will be deserialized to a JavaScript Map. The Typescript string index
  * signature represents an ordinary JavaScript object, however.
  */
-@ToString
 public class Properties {
-
   private final Map<String, Object> entries;
 
   public Properties() {
@@ -50,5 +46,10 @@ public class Properties {
 
   public boolean has(final String key) {
     return entries.containsKey(key);
+  }
+
+  @Override
+  public String toString() {
+    return "Properties(entries=" + this.entries + ")";
   }
 }
